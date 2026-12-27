@@ -62,19 +62,16 @@ Publicação do projeto no GitHub com estrutura organizada e README profissional
 ## 📸 Evidências
 
 ### ✅ Collection Runner — Resultado dos Testes HTML
-![Runner](docs/assets/testes-runner.PNG)
+![Runner](docs/assets/teste-runner.png)
 
 ### 🧪 Testes Automatizados com Runner
-![Postman Testes](docs/assets/teste-runner.png)
+![Postman Testes](docs/assets/teste-runner1.png)
 
 ### 🧪 Testes Automatizados no Postman
-![Postman Testes](docs/assets/testes-postman-results.PNG)
-
-### 📂 Data Driven — Massa de Dados
-![Data Driven](docs/assets/data-driven-json.PNG)
+![Postman Testes](docs/assets/testes-automatizados.png)
 
 ### 📂 SWAGGER UI
-![Swagger](docs/assets/swagger.PNG)
+![Swagger](docs/assets/Swagger.png)
 
 ---
 
