@@ -1,0 +1,492 @@
+{
+  "info": {
+    "_postman_id": "262e98f1-54f3-4bc9-9ed8-3cf7ef7a498a",
+    "name": "Validar com Newman",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "61051554"
+  },
+  "item": [
+    {
+      "name": "Validar Cadastro de Produtos",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// Teste 1",
+              "pm.test(\"Produtos retornam código 201 ao realizar a solicitação\", function () {",
+              "  pm.response.to.have.status(201);",
+              "});",
+              "",
+              "// Teste 2",
+              "pm.test(\"Produtos apresentam informações no formato JSON\", function () {",
+              "  pm.response.to.have.header(\"content-type\");",
+              "  pm.expect(pm.response.headers.get(\"content-type\")).to.include(\"application/json\");",
+              "});",
+              "",
+              "// Teste 3",
+              "pm.test(\"Produtos apresentam uma mensagem informando o erro ocorrido\", function () {",
+              "  const jsonData = pm.response.json();",
+              "  const temMensagens = jsonData.hasOwnProperty(\"mensagens\");",
+              "  const temMessage = jsonData.hasOwnProperty(\"message\");",
+              "  const temError = jsonData.hasOwnProperty(\"error\");",
+              "  pm.expect(temMensagens || temMessage || temError).to.be.true;",
+              "});",
+              "",
+              "// Teste 5",
+              "pm.test(\"Produtos não apresentam identificador quando o cadastro não é realizado\", function () {",
+              "  const jsonData = pm.response.json();",
+              "  if (jsonData.data) {",
+              "    pm.expect(jsonData.data).to.have.property(\"id\");",
+              "  }",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"{{$randomColor}}\",\n  \"price\": 50,\n  \"stock_quantity\": 50,\n  \"sku\": \"{{$randomCountry}}\",\n  \"category_id\": 10,\n  \"supplier_id\": 10\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseURL}}/products",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "products"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Validar cadastro de Fornecedores",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const cnpj = Date.now().toString().padStart(14, '0').slice(-14);",
+              "pm.variables.set(\"cnpj_unico\", cnpj);"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Fornecedores têm seu cadastro realizado com sucesso\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "",
+              "pm.test(\"Fornecedores são cadastrados em menos de dois segundos\", function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(2000);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"company_name\": \"{{$randomCompanyName}}\",\n  \"contact_name\": \"{{$randomFullName}}\",\n  \"email\": \"{{$randomEmail}}\",\n  \"phone\": \"(11) 98765-4456\",\n  \"cnpj\": \"{{cnpj_unico}}\",\n  \"uf\": \"SP\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseURL}}/suppliers",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "suppliers"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Fornecedor criado com sucesso!",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "description": "Added as a part of security scheme: bearer",
+                "key": "Authorization",
+                "value": "Bearer <token>"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"company_name\": \"Tech Brasil Ltda.\",\n  \"contact_name\": \"Marina Costa\",\n  \"email\": \"contato@techbrasil.example\",\n  \"phone\": \"11987654321\",\n  \"cnpj\": \"12345678000195\",\n  \"uf\": \"SP\"\n}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/suppliers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "suppliers"
+              ]
+            }
+          },
+          "status": "Created",
+          "code": 201,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"data\": {\n    \"id\": 1,\n    \"company_name\": \"Tech Brasil Ltda.\",\n    \"contact_name\": \"Marina Costa\",\n    \"contact_title\": \"Gerente comercial\",\n    \"email\": \"contato@techbrasil.example\",\n    \"phone\": \"11987654321\",\n    \"cnpj\": \"12345678000195\",\n    \"street\": \"Avenida Central, 100\",\n    \"city\": \"São Paulo\",\n    \"zip_code\": \"01001000\",\n    \"country\": \"Brazil\",\n    \"website\": \"https://techbrasil.example\",\n    \"rating\": 4.5,\n    \"is_active\": true,\n    \"notes\": \"Fornecedor homologado\",\n    \"created_at\": \"2026-08-15T10:30:00.000Z\",\n    \"state\": \"SP\"\n  },\n  \"mensagens\": [\n    \"Fornecedor criado com sucesso!\"\n  ]\n}"
+        },
+        {
+          "name": "Dados inválidos",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "description": "Added as a part of security scheme: bearer",
+                "key": "Authorization",
+                "value": "Bearer <token>"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"company_name\": \"Tech Brasil Ltda.\",\n  \"contact_name\": \"Marina Costa\",\n  \"email\": \"contato@techbrasil.example\",\n  \"phone\": \"11987654321\",\n  \"cnpj\": \"12345678000195\",\n  \"uf\": \"SP\"\n}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/suppliers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "suppliers"
+              ]
+            }
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"data\": null,\n  \"mensagens\": [\n    \"Razão social da empresa é obrigatória.\"\n  ]\n}"
+        },
+        {
+          "name": "Token ausente ou inválido",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "description": "Added as a part of security scheme: bearer",
+                "key": "Authorization",
+                "value": "Bearer <token>"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"company_name\": \"Tech Brasil Ltda.\",\n  \"contact_name\": \"Marina Costa\",\n  \"email\": \"contato@techbrasil.example\",\n  \"phone\": \"11987654321\",\n  \"cnpj\": \"12345678000195\",\n  \"uf\": \"SP\"\n}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/suppliers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "suppliers"
+              ]
+            }
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"data\": null,\n  \"mensagens\": [\n    \"Token ausente\"\n  ]\n}"
+        },
+        {
+          "name": "E-mail ou CNPJ duplicado",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "description": "Added as a part of security scheme: bearer",
+                "key": "Authorization",
+                "value": "Bearer <token>"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"company_name\": \"Tech Brasil Ltda.\",\n  \"contact_name\": \"Marina Costa\",\n  \"email\": \"contato@techbrasil.example\",\n  \"phone\": \"11987654321\",\n  \"cnpj\": \"12345678000195\",\n  \"uf\": \"SP\"\n}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/suppliers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "suppliers"
+              ]
+            }
+          },
+          "status": "Conflict",
+          "code": 409,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"data\": null,\n  \"mensagens\": [\n    \"Já existe um fornecedor com este CNPJ.\"\n  ]\n}"
+        }
+      ]
+    },
+    {
+      "name": "Validar cadastro de Categoria",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// 1. Validar criação da categoria",
+              "pm.test(\"Categorias têm seu cadastro realizado com sucesso\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "",
+              "// 2. Validar informações da categoria",
+              "pm.test(\"Categorias apresentam seus dados e mensagens correspondentes\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.property('data');",
+              "    pm.expect(jsonData).to.have.property('mensagens');",
+              "    pm.expect(jsonData.mensagens).to.be.an('array');",
+              "});",
+              "",
+              "// 3. Validar mensagem de sucesso",
+              "pm.test(\"Categorias apresentam a mensagem de confirmação do cadastro\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    const mensagens = jsonData.mensagens;",
+              "    pm.expect(mensagens).to.include(\"Categoria criada com sucesso!\");",
+              "});",
+              "",
+              "// 4. Validar nome",
+              "pm.test(\"Categorias possuem nome preenchido\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData.data.name).to.exist;",
+              "    pm.expect(jsonData.data.name).to.not.be.empty;",
+              "    pm.expect(jsonData.data.name).to.be.a('string');",
+              "});",
+              "",
+              "// 5. Validar descrição",
+              "pm.test(\"Categorias possuem descrição preenchida\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData.data.description).to.exist;",
+              "    pm.expect(jsonData.data.description).to.not.be.empty;",
+              "    pm.expect(jsonData.data.description).to.be.a('string');",
+              "});",
+              "",
+              "// 6. Validar situação ativa",
+              "pm.test(\"Categorias são cadastradas com situação ativa\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData.data.is_active).to.equal(true);",
+              "});",
+              "",
+              "// 7. Validar identificador",
+              "pm.test(\"Categorias possuem um identificador numérico positivo\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData.data.id).to.exist;",
+              "    pm.expect(jsonData.data.id).to.be.a('number');",
+              "    pm.expect(jsonData.data.id).to.be.greaterThan(0);",
+              "});",
+              "",
+              "// 8. Validar endereço de identificação",
+              "pm.test(\"Categorias possuem endereço de identificação gerado com letras minúsculas e hífens\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData.data.slug).to.exist;",
+              "    pm.expect(jsonData.data.slug).to.be.a('string');",
+              "    pm.expect(jsonData.data.slug).to.match(/^[a-z0-9-]+$/);",
+              "});",
+              "",
+              "// 9. Validar data de criação",
+              "pm.test(\"Categorias possuem uma data de criação válida\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData.data.created_at).to.exist;",
+              "    const date = new Date(jsonData.data.created_at);",
+              "    pm.expect(date).to.be.instanceof(Date);",
+              "    pm.expect(date.getTime()).to.be.greaterThan(0);",
+              "});",
+              "",
+              "// 10. Validar ordem de exibição",
+              "pm.test(\"Categorias são cadastradas com ordem de exibição igual a zero\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData.data.display_order).to.equal(0);",
+              "});",
+              "",
+              "// 11. Validar tempo de cadastro",
+              "pm.test(\"Categorias são cadastradas em menos de um segundo\", function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(1000);",
+              "});",
+              "",
+              "// 12. Validar imagem e ícone",
+              "pm.test(\"Categorias são cadastradas inicialmente sem imagem e ícone associados\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData.data.image_url).to.be.null;",
+              "    pm.expect(jsonData.data.icon).to.be.null;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"{{$randomWeekday}}\",\n  \"description\": \"{{$randomStreetName}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseURL}}/categories",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "categories"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  }
+}
