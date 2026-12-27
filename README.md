@@ -65,7 +65,7 @@ Publicação do projeto no GitHub com estrutura organizada e README profissional
 ![Runner](docs/assets/testes-runner.PNG)
 
 ### 🧪 Testes Automatizados com Runner
-![Postman Testes](docs/assets/postman-automation.PNG)
+![Postman Testes](docs/assets/teste-runner.png)
 
 ### 🧪 Testes Automatizados no Postman
 ![Postman Testes](docs/assets/testes-postman-results.PNG)
